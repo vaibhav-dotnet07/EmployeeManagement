@@ -1,0 +1,186 @@
+﻿@model List<EmployeeManagement.Models.Employee>
+
+<h2 class="mb-4 fw-bold text-primary">
+    Employee List
+</h2>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <form asp-action="Index" method="get" class="d-flex">
+
+            <input type="text"
+                   name="searchText"
+                   value="@ViewBag.SearchText"
+                   class="form-control me-2"
+                   style="width:380px"
+                   placeholder="Search by Name, Department or Mobile" />
+
+            <button type="submit" class="btn btn-primary me-2">
+                <i class="bi bi-search"></i> Search
+            </button>
+
+            <a asp-action="Index" class="btn btn-dark me-2">
+                <i class="bi bi-arrow-clockwise"></i> Reset
+            </a>
+
+        </form>
+
+        <a asp-action="Create" class="btn btn-success me-2">
+            <i class="bi bi-plus-circle"></i> Add Employee
+        </a>
+
+    </div>
+    </div>
+
+
+<table class="table table-striped table-hover table-bordered shadow-sm">
+    <thead>
+        <tr>
+            <th>
+                <a asp-action="Index"
+                   asp-route-pageNumber="@ViewBag.PageNumber"
+                   asp-route-searchText="@Context.Request.Query["searchText"]"
+                   asp-route-sortColumn="EmployeeId"
+                   asp-route-sortOrder="@ViewBag.NextSortOrder">
+                    Id
+                </a>
+            </th>
+
+            <th>
+                <a asp-action="Index"
+                   asp-route-pageNumber="@ViewBag.PageNumber"
+                   asp-route-searchText="@Context.Request.Query["searchText"]"
+                   asp-route-sortColumn="EmployeeName"
+                   asp-route-sortOrder="@ViewBag.NextSortOrder">
+                    Name
+                </a>
+            </th>
+
+            <th>DOB</th>
+
+            <th>Age</th>
+
+            <th>
+                <a asp-action="Index"
+                   asp-route-pageNumber="@ViewBag.PageNumber"
+                   asp-route-searchText="@Context.Request.Query["searchText"]"
+                   asp-route-sortColumn="Department"
+                   asp-route-sortOrder="@ViewBag.NextSortOrder">
+                    Department
+                </a>
+            </th>
+
+            <th>Mobile</th>
+
+            <th>
+                <a asp-action="Index"
+                   asp-route-pageNumber="@ViewBag.PageNumber"
+                   asp-route-searchText="@Context.Request.Query["searchText"]"
+                   asp-route-sortColumn="Salary"
+                   asp-route-sortOrder="@ViewBag.NextSortOrder">
+                    Salary
+                </a>
+            </th>
+
+            <th>Active</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+
+        @if (Model.Any())
+        {
+            foreach (var item in Model)
+            {
+                <tr>
+                    <td class="text-center">@item.EmployeeId</td>
+                    <td>@item.EmployeeName</td>
+                    <td>@item.DOB.ToShortDateString()</td>
+                    <td class="text-center">@item.Age</td>
+                    <td>@item.Department</td>
+                    <td class="text-center">@item.Mobile</td>
+                    <td class="text-end">₹ @item.Salary.ToString("N2")</td>
+
+                    <td>
+                        @if (item.IsActive)
+                        {
+                            <span class="badge bg-success">Active</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">Inactive</span>
+                        }
+                    </td>
+
+                    <td class="text-center">
+
+                        <a asp-action="Edit"
+                           asp-route-id="@item.EmployeeId"
+                           class="btn btn-outline-primary btn-sm me-2">
+                            <i class="bi bi-pencil-square"></i>
+                        </a>
+
+                        <a asp-action="Delete"
+                           asp-route-id="@item.EmployeeId"
+                           class="btn btn-outline-danger btn-sm"
+                           onclick="return confirm('Are you sure you want to delete this employee?');">
+                            <i class="bi bi-trash"></i>
+                        </a>
+
+                    </td>
+
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="9" class="text-center text-danger fw-bold">
+                    No Employee Found
+                </td>
+            </tr>
+        }
+
+    </tbody>
+</table>
+<div class="d-flex justify-content-center mt-4">
+
+    @if (ViewBag.PageNumber > 1)
+    {
+        <a asp-action="Index"
+           asp-route-pageNumber="@(ViewBag.PageNumber - 1)"
+           asp-route-searchText="@Context.Request.Query["searchText"]"
+           asp-route-sortColumn="@ViewBag.SortColumn"
+           asp-route-sortOrder="@ViewBag.SortOrder"
+           class="btn btn-primary">
+            Previous
+        </a>
+    }
+
+    @for (int i = 1; i <= ViewBag.TotalPages; i++)
+    {
+        <a asp-action="Index"
+           asp-route-pageNumber="@i"
+           asp-route-searchText="@Context.Request.Query["searchText"]"
+           asp-route-sortColumn="@ViewBag.SortColumn"
+           asp-route-sortOrder="@ViewBag.SortOrder"
+           class="btn @(i == ViewBag.PageNumber ? "btn-success" : "btn-outline-primary")">
+            @i
+        </a>
+    }
+
+    @if (ViewBag.PageNumber < ViewBag.TotalPages)
+    {
+        <a asp-action="Index"
+           asp-route-pageNumber="@(ViewBag.PageNumber + 1)"
+           asp-route-searchText="@Context.Request.Query["searchText"]"
+           asp-route-sortColumn="@ViewBag.SortColumn"
+           asp-route-sortOrder="@ViewBag.SortOrder"
+           class="btn btn-primary">
+            Next
+        </a>
+    }
+
+</div>
