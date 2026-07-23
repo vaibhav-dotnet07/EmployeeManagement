@@ -20,7 +20,7 @@ namespace EmployeeManagement.Controllers
             string sortColumn = "EmployeeId",
             string sortOrder = "ASC")
         {
-            int pageSize = 5;
+            int pageSize = 10;
 
             var employees = _employeeRepository.GetEmployeesWithPagingSorting(
                 pageNumber,
@@ -43,6 +43,14 @@ namespace EmployeeManagement.Controllers
         public IActionResult Edit(int id)
         {
             var employee = _employeeRepository.GetEmployeeById(id);
+            ViewBag.Departments = new List<string>
+    {
+        "IT",
+        "HR",
+        "Finance",
+        "Sales",
+        "Admin"
+    };
 
             if (employee == null)
             {
